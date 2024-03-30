@@ -43,6 +43,20 @@ Flow.info() => IFlowInfo
 
 Returns an `IFlowInfo` object containing all information about the Flow. This method should ideally be called **only** for completed Flows. 
 
+```typescript
+type IFlowInfo = {
+  id: string;
+  name: string;
+  stepCount: number;
+  steps: IFlowStep[];
+  data: IFlowData;
+  startedAt: number;
+  finishedAt?: number;
+  delta?: number;
+  status?: FlowStatus;
+};
+```
+
 ## `trackflow.Flow.addFlowData`
 ```
 Flow.addFlowData(flowData: IFlowData) => void;
